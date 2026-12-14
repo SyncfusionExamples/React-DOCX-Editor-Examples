@@ -2,18 +2,18 @@ import { createRoot } from 'react-dom/client';
 import * as React from 'react';
 import { DocumentEditorContainerComponent, Ribbon } from '@syncfusion/ej2-react-documenteditor';
 import './index.css';
+import { WebMcp, DocumentEditorWebMcp } from '@syncfusion/ej2-webmcp';
+WebMcp.Inject(DocumentEditorWebMcp);
 DocumentEditorContainerComponent.Inject(Ribbon);
 
 // tslint:disable:max-line-length
 const WebMCPApp = () => {
-  let webMcpSettings = {
-    name: 'container'
-  };
   let container;
 
   React.useEffect(() => {
     if(container){
         container.documentEditor.documentName = 'WebMCP Tool Demo';
+        WebMcp.register(container.documentEditor, { name: 'container' });
     }
     document.title = 'WebMCP Tool Demo - DocumentEditorContainer'; 
   }, []);
@@ -27,8 +27,6 @@ const WebMCPApp = () => {
           height="100%"
           enableToolbar={true}
           toolbarMode="Ribbon"
-          enableWebMcp={true}
-          webMcpSettings={webMcpSettings}
         >
         </DocumentEditorContainerComponent>      
     </div>
