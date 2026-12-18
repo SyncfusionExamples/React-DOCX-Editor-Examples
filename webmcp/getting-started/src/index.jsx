@@ -2,18 +2,22 @@ import { createRoot } from 'react-dom/client';
 import * as React from 'react';
 import { DocumentEditorContainerComponent, Ribbon } from '@syncfusion/ej2-react-documenteditor';
 import './index.css';
+import { WebMcp, DocumentEditorWebMcp } from '@syncfusion/ej2-webmcp';
+WebMcp.Inject(DocumentEditorWebMcp);
 DocumentEditorContainerComponent.Inject(Ribbon);
+
+// Tools that change or export the document need user approval on browser WebMCP; without onApprove they are hidden.
+WebMcp.configure({
+  onApprove: (request) => window.confirm(`Allow the AI to run "${request.tool}"?`)
+});
 
 // tslint:disable:max-line-length
 const WebMCPApp = () => {
-  let webMcpSettings = {
-    name: 'container'
-  };
   let container;
-
   React.useEffect(() => {
-    if(container){
+    if(container){  
         container.documentEditor.documentName = 'WebMCP Tool Demo';
+        WebMcp.register(container.documentEditor, { name: 'container', allowRawDataRead: true, enabledTools: DocumentEditorWebMcp.catalog(container.documentEditor).map(t => t.name) });
     }
     document.title = 'WebMCP Tool Demo - DocumentEditorContainer'; 
   }, []);
@@ -27,8 +31,6 @@ const WebMCPApp = () => {
           height="100%"
           enableToolbar={true}
           toolbarMode="Ribbon"
-          enableWebMcp={true}
-          webMcpSettings={webMcpSettings}
         >
         </DocumentEditorContainerComponent>      
     </div>
